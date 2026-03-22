@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased text-gray-100 bg-[#0a0a0a] overflow-x-hidden;
+    font-family: 'Outfit', sans-serif;
+  }
+  
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.perspective-1000 { perspective: 1000px; }
+
+@keyframes reveal-up {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-ccw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes sun-pulse {
+  0%, 100% { box-shadow: 0 0 40px rgba(253, 186, 116, 0.4), 0 0 80px rgba(123, 231, 139, 0.1); transform: translate(-50%, -50%) scale(1); }
+  50% { box-shadow: 0 0 70px rgba(253, 186, 116, 0.7), 0 0 100px rgba(123, 231, 139, 0.3); transform: translate(-50%, -50%) scale(1.05); }
+}
+
+.animate-orbit-cw {
+  animation: orbit-cw var(--duration, 20s) linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: orbit-ccw var(--duration, 20s) linear infinite;
+}
+
+.animate-sun-pulse {
+  animation: sun-pulse 4s ease-in-out infinite;
+}
+.animate-reveal-up {
+  animation: reveal-up 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 1.4s ease-out forwards;
+}
+
+@keyframes shooting {
+  0% { transform: translateX(0) translateY(0) rotate(-45deg) scaleX(0.1); opacity: 0; }
+  2% { opacity: 0.8; }
+  10% { transform: translateX(-50vw) translateY(50vw) rotate(-45deg) scaleX(1); opacity: 0; }
+  100% { transform: translateX(-50vw) translateY(50vw) rotate(-45deg) scaleX(0); opacity: 0; }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 150px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 1), transparent);
+  animation: shooting 15s linear infinite;
+  transform: rotate(-45deg);
+  opacity: 0;
+}
