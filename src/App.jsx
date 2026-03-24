@@ -145,8 +145,7 @@ const Menu = ({ isOpen, toggleMenu }) => {
 
 const Hero = ({ toggleMenu }) => {
   return (
-    <section id="home" className="relative w-full h-screen bg-[#0a0a0a] overflow-hidden flex flex-col justify-between selection:bg-[#7BE78B]/30 pt-0">
-      <ParticleBackground color="255, 255, 255" particleCount={180} opacity={0.6} />
+    <section id="home" className="relative w-full h-screen overflow-hidden flex flex-col justify-between selection:bg-[#7BE78B]/30 pt-0">
       {/* Background Radial Gradient */}
       <div className="absolute top-[40%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] bg-[#4ADE80] rounded-full blur-[150px] opacity-[0.15] pointer-events-none"></div>
 
@@ -256,7 +255,7 @@ const Skills = () => {
   useEffect(() => {
     let animationFrame;
     const animate = () => {
-      setRotation(prev => (prev + 0.2) % 360);
+      setRotation(prev => (prev + 0.5) % 360);
       animationFrame = requestAnimationFrame(animate);
     };
     animate();
@@ -306,15 +305,9 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="pt-8 md:pt-16 pb-8 md:pb-12 bg-[#0a0a0a] relative z-40 overflow-hidden min-h-[850px] flex items-center justify-center">
-      <ParticleBackground color="255, 255, 255" particleCount={400} opacity={0.8} />
-      <ParticleBackground color="123, 231, 139" particleCount={80} opacity={0.5} />
-      
+    <section id="skills" className="pt-8 md:pt-16 pb-8 md:pb-12 relative z-40 overflow-hidden min-h-[850px] flex items-center justify-center">
       {/* Background radial gradient for space depth */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(123,231,139,0.05)_0%,transparent_70%)] pointer-events-none" />
-      
-      {/* Shooting Stars */}
-      <ShootingStars />
 
       <div className="relative w-full h-[1000px] flex items-center justify-center scale-[0.4] md:scale-60 lg:scale-95">
         
@@ -391,101 +384,206 @@ const Projects = () => {
   const projects = [
     {
       id: "01",
-      client: "Local Client",
+      client: "INTERNAL ECOSYSTEM",
       title: "Event Flow",
-      desc: "Developed a scalable event management platform supporting event creation, booking, and complete lifecycle management. Implemented RSVP and invitation modules to track guest responses.",
+      desc: "A sophisticated event orchestration system designed for high-performance management. Engineered with seamless lifecycle synchronization, interactive RSVP modules, and a comprehensive administrative interface for streamlined guest analytics.",
       tags: ["React", "Node.js", "MongoDB"],
-      link: "#"
+      link: "#",
+      image: "/project/1111.jpeg"
     },
     {
       id: "02",
-      client: "Academic Project",
-      title: "Crowd Management Simulation",
-      desc: "Built an interactive crowd evacuation simulation on a 20×20 grid. Implemented BFS-based pathfinding algorithms to compute shortest evacuation routes with dynamic obstacle handling.",
+      client: "ACADEMIC RESEARCH",
+      title: "Crowd Dynamics",
+      desc: "An advanced behavioral analytical engine simulating complex evacuation dynamics. Leveraging high-fidelity BFS pathfinding algorithms to compute optimal routing with real-time obstacle adaptation and predictive safety modeling.",
       tags: ["C++", "Algorithms", "Simulation"],
-      link: "#"
+      link: "#",
+      image: "/project/2222.jpeg"
     },
     {
       id: "03",
-      client: "System Utility",
-      title: "Event Tracker",
-      desc: "Developed a Python-based system event tracking tool to monitor background processes in real time. Captured event names and timestamps, integrating MySQL and MongoDB for secure data storage.",
+      client: "TELEMETRY UTILITY",
+      title: "System Tracer",
+      desc: "Enterprise-grade system telemetry suite. A precision-engineered background monitor capturing real-time process execution. Integrated with a polyglot persistence layer utilizing MongoDB and MySQL for mission-critical data integrity.",
       tags: ["Python", "MySQL", "MongoDB"],
-      link: "#"
+      link: "#",
+      image: "/project/3333.jpeg"
     }
   ];
 
   return (
-    <section id="projects" className="pt-12 pb-12 px-8 max-w-7xl mx-auto bg-[#0a0a0a] min-h-[200vh]">
-      <div className="mb-16 md:flex justify-between items-end sticky top-[5vh] z-0">
-        <div>
-          <h2 className="text-sm font-semibold text-[#7BE78B] tracking-widest uppercase mb-2">Featured Work</h2>
-          <h3 className="text-4xl md:text-5xl font-bold text-white">Recent Projects</h3>
+    <section id="projects" className="relative w-full min-h-[220vh] pt-24 pb-12 overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(123,231,139,0.03)_0%,transparent_70%)] pointer-events-none" />
+      
+      <div className="relative z-10 max-w-7xl mx-auto px-8">
+        <div className="mb-24 flex flex-col items-center justify-center text-center px-4">
+            <div className="relative z-10">
+              <h2 className="text-[0.7rem] sm:text-sm font-semibold text-[#7BE78B] tracking-[0.5em] uppercase mb-4 opacity-90">Featured Work</h2>
+              <h3 className="text-4xl md:text-5xl lg:text-7xl font-black text-white uppercase tracking-normal drop-shadow-2xl" style={{ fontFamily: 'Impact, sans-serif' }}>Recent Projects</h3>
+              <div className="w-32 h-[1px] bg-gradient-to-r from-transparent via-[#7BE78B] to-transparent mt-8 mx-auto opacity-50" />
+            </div>
         </div>
-      </div>
 
-      <div className="relative w-full pb-[30vh]">
+      <div className="relative w-full pb-[20vh]">
         {projects.map((proj, idx) => (
           <div 
             key={idx}
-            className="sticky w-full bg-[#050505] border border-white/20 rounded-[40px] p-6 md:p-10 shadow-[0_-10px_40px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col mb-8"
+            className="sticky w-full bg-white/[0.02] backdrop-blur-md border border-white/10 rounded-[40px] p-6 md:p-10 shadow-[0_-20px_60px_rgba(0,0,0,0.4)] overflow-hidden flex flex-col mb-12"
             style={{
-              top: `calc(15vh + ${idx * 60}px)`,
-              height: '75vh',
-              minHeight: '550px',
+              top: `calc(5vh + ${idx * 160}px)`,
+              height: '65vh',
+              minHeight: '400px',
               zIndex: idx + 10
             }}
           >
             {/* Top Bar */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8 md:mb-12 shrink-0">
-              <div className="flex items-center gap-6">
-                <span className="text-6xl md:text-7xl font-black text-white" style={{ fontFamily: 'Impact, sans-serif' }}>
-                  {proj.id}
-                </span>
-                <div className="flex flex-col">
-                  <span className="text-white/50 text-xs font-bold tracking-widest uppercase mb-1">Client</span>
-                  <span className="text-xl md:text-2xl font-bold text-white">{proj.title}</span>
+              <div className="flex items-center">
+                <div className="flex flex-col justify-center">
+                  <span className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-100 via-white to-gray-500 uppercase tracking-widest leading-tight drop-shadow-md">{proj.title}</span>
                 </div>
               </div>
-              <a href={proj.link} className="px-6 py-2 rounded-full border border-white/30 text-white text-xs font-bold tracking-widest uppercase hover:bg-white hover:text-black transition-colors shrink-0">
-                Live Project
+              <a 
+                href={proj.link} 
+                target="_blank" 
+                rel="noreferrer"
+                className="group relative px-6 py-2 rounded-full border border-white/20 text-white text-[10px] font-bold tracking-[0.3em] uppercase transition-all duration-500 overflow-hidden hover:border-[#7BE78B]/50 shrink-0"
+              >
+                <div className="absolute inset-0 bg-[#7BE78B] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0"></div>
+                <span className="relative z-10 group-hover:text-black transition-colors duration-500 flex items-center gap-2">
+                  GitHub <span className="text-[8px] transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span>
+                </span>
               </a>
             </div>
 
             {/* Bottom Content / Images Area */}
-            <div className="flex-1 w-full grid grid-cols-1 md:grid-cols-3 gap-4 min-h-0">
-              {/* Left Large Area - Main Project Info / Image */}
-              <div className={`md:col-span-2 rounded-[24px] border border-white/5 p-8 flex flex-col justify-end relative overflow-hidden group ${idx === 0 ? 'bg-gradient-to-br from-blue-400 via-cyan-300 to-blue-600' : idx === 1 ? 'bg-gradient-to-br from-purple-500 via-fuchsia-400 to-purple-800' : 'bg-gradient-to-br from-emerald-400 via-teal-300 to-emerald-700'}`}>
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-500 z-0"></div>
-                <div className="relative z-10">
-                  <h4 className="text-2xl font-bold text-white mb-4 drop-shadow-md">Project Overview</h4>
-                  <p className="text-white/90 text-sm md:text-base leading-relaxed max-w-xl drop-shadow-md font-medium">
-                    {proj.desc}
-                  </p>
-                </div>
+            <div className="flex-1 w-full flex flex-col lg:flex-row gap-6 min-h-0">
+              {/* Image Area - Specially fitted for screenshots */}
+              <div className="flex-1 lg:flex-[1.5] rounded-[24px] border border-white/10 relative overflow-hidden group bg-[#151515]">
+                <img 
+                  src={proj.image} 
+                  alt={proj.title} 
+                  className="absolute inset-0 w-full h-full object-contain grayscale-[20%] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-[1.03] p-6"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
               </div>
               
-              {/* Right Small Areas */}
-              <div className="flex flex-col gap-4">
-                <div className="flex-1 rounded-[24px] bg-[#111] border border-white/5 p-6 flex flex-col justify-center items-center relative overflow-hidden group">
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#7BE78B]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <span className="text-white/50 text-xs font-bold tracking-widest uppercase mb-4 relative z-10">Tech Stack</span>
-                  <div className="flex flex-wrap justify-center gap-2 relative z-10">
-                    {proj.tags.map(tag => (
-                      <span key={tag} className="text-xs font-semibold text-[#7BE78B] bg-[#7BE78B]/10 border border-[#7BE78B]/20 px-3 py-1.5 rounded-full backdrop-blur-sm">
-                        {tag}
-                      </span>
-                    ))}
+              {/* Unified Details Section */}
+              <div className="flex-1 flex flex-col gap-6 p-2">
+                <div className="space-y-6">
+                  <div>
+                    <span className="text-[#7BE78B] font-mono text-[10px] tracking-[0.3em] uppercase opacity-80 mb-3 block">Execution Details</span>
+                    <p className="text-gray-300 text-sm md:text-base leading-relaxed font-light tracking-wide italic">
+                      "{proj.desc}"
+                    </p>
+                  </div>
+
+                  <div className="pt-6 border-t border-white/5">
+                    <span className="text-white/40 font-mono text-[10px] tracking-[0.3em] uppercase mb-4 block">Architectural Stack</span>
+                    <div className="flex flex-wrap gap-2">
+                      {proj.tags.map(tag => (
+                        <span 
+                          key={tag} 
+                          className="group relative flex items-center gap-2 text-[9px] font-bold text-white/70 bg-white/[0.03] border border-white/5 px-4 py-1.5 rounded-full uppercase tracking-[0.2em] transition-all duration-300 hover:text-[#7BE78B] hover:border-[#7BE78B]/30 hover:bg-white/[0.05]"
+                        >
+                          <span className="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[#7BE78B] group-hover:shadow-[0_0_8px_#7BE78B] transition-all"></span>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-                <div className={`flex-1 rounded-[24px] border border-white/5 flex items-center justify-center p-6 text-center transition-colors cursor-pointer relative overflow-hidden group ${idx === 0 ? 'bg-gradient-to-br from-yellow-300 to-orange-400' : idx === 1 ? 'bg-gradient-to-br from-rose-400 to-red-600' : 'bg-gradient-to-br from-indigo-400 to-blue-600'}`}>
-                     <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-0"></div>
-                     <span className="text-white font-bold relative z-10 group-hover:scale-110 transition-transform drop-shadow-md text-lg">View Details →</span>
+
+                {/* Additional Classy Element: A signature or small tag */}
+                <div className="mt-auto pt-8 flex items-center justify-between">
+                   <div className="h-[1px] flex-1 bg-gradient-to-r from-white/10 to-transparent mr-4"></div>
+                   <span className="text-[9px] font-mono text-white/20 tracking-[0.5em] uppercase">Built for Excellence</span>
                 </div>
               </div>
             </div>
           </div>
         ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Certificates = () => {
+  const certs = [
+    {
+      title: "Mastering C++",
+      issuer: "Lovely Professional University",
+      date: "Jul 2025",
+      link: "#",
+      image: "/certificate/01.jpeg"
+    },
+    {
+      title: "Privacy and Security in Social Media",
+      issuer: "Academic Training",
+      date: "Oct 2025",
+      link: "#",
+      image: "/certificate/02.jpeg"
+    },
+    {
+      title: "Code-A-Haunt (Hackathon)",
+      issuer: "Competitive Programming",
+      date: "Mar 2024",
+      link: "#",
+      image: "/certificate/03.jpeg"
+    }
+  ];
+
+  return (
+    <section id="certificates" className="pt-24 pb-12 px-8 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="mb-20 text-center">
+          <h2 className="text-[0.7rem] sm:text-sm font-semibold text-[#7BE78B] tracking-[0.5em] uppercase mb-4 opacity-90">Milestones</h2>
+          <h3 className="text-4xl md:text-5xl lg:text-7xl font-black text-white uppercase tracking-normal" style={{ fontFamily: 'Impact, sans-serif' }}>Certifications</h3>
+          <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#7BE78B] to-transparent mt-8 mx-auto opacity-40" />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {certs.map((cert, idx) => (
+            <div 
+              key={idx}
+              className="group relative p-8 md:p-10 rounded-[32px] border border-white/10 hover:border-[#7BE78B]/50 hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(123,231,139,0.15)] transition-all duration-500 flex flex-col text-center items-center justify-between min-h-[300px] overflow-hidden"
+            >
+              {/* Background Image & Dark Overlay */}
+              <div 
+                className="absolute inset-0 z-0 opacity-80 group-hover:scale-105 transition-all duration-700 bg-cover bg-center"
+                style={{ backgroundImage: `url(${cert.image})` }}
+              ></div>
+              <div className="absolute inset-0 z-0 bg-[#0a0a0a]/60 transition-colors duration-500 backdrop-blur-[1px]"></div>
+
+              <div className="w-full flex-grow flex flex-col items-center justify-center mb-8 relative z-10">
+                <h4 className="text-2xl md:text-3xl font-bold text-white mb-4 leading-tight drop-shadow-md">{cert.title}</h4>
+                <p className="text-gray-300 font-medium text-sm md:text-base drop-shadow-sm">{cert.issuer}</p>
+              </div>
+              
+              <div className="mt-auto w-full flex flex-col items-center gap-8 relative z-10">
+                <a 
+                  href={cert.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative overflow-hidden inline-flex items-center justify-center px-8 py-3 rounded-full bg-white/10 border border-white/20 text-white text-sm font-bold tracking-[0.2em] uppercase transition-all duration-500 hover:border-[#7BE78B]/50 hover:shadow-[0_0_30px_rgba(123,231,139,0.4)] backdrop-blur-md"
+                >
+                  <div className="absolute inset-0 bg-[#7BE78B] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0"></div>
+                  <span className="relative z-10 group-hover:text-black transition-colors duration-500 flex items-center gap-2">
+                    Link
+                    <svg className="w-4 h-4 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </span>
+                </a>
+                
+                <div className="w-full pt-6 border-t border-white/20">
+                  <span className="text-[#7BE78B] font-mono text-[10px] tracking-[0.3em] uppercase opacity-90 drop-shadow-sm">{cert.date}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -493,86 +591,117 @@ const Projects = () => {
 
 const Education = () => {
   return (
-    <section id="education" className="py-24 px-8 border-t border-white/5 relative overflow-hidden bg-[#0a0a0a]">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#4ADE80]/5 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+    <section id="education" className="pt-24 pb-32 px-8 relative overflow-hidden">
       
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
-        <div>
-          <h2 className="text-sm font-semibold text-[#7BE78B] tracking-widest uppercase mb-2">Academic Journey</h2>
-          <h3 className="text-4xl md:text-5xl font-bold text-white mb-12">Education</h3>
-          
-          <div className="space-y-12">
-            <div className="relative pl-8 border-l border-white/20">
-              <div className="absolute w-4 h-4 rounded-full bg-[#7BE78B] -left-[9px] top-1"></div>
-              <h4 className="text-2xl font-bold text-white">Lovely Professional University</h4>
-              <p className="text-[#7BE78B] font-medium mb-2">B.Tech - Computer Science and Engineering</p>
-              <p className="text-sm text-gray-500 mb-2">Phagwara, Punjab • Since Aug 2023</p>
-              <p className="text-gray-300">CGPA: <span className="text-white font-bold">7.60</span></p>
-            </div>
-            
-            <div className="relative pl-8 border-l border-white/20">
-              <div className="absolute w-3 h-3 rounded-full bg-white/20 -left-[6.5px] top-1.5"></div>
-              <h4 className="text-xl font-bold text-white">Vidhya Shree Education Academy</h4>
-              <p className="text-gray-400 font-medium mb-2">Intermediate (12th Grade)</p>
-              <p className="text-sm text-gray-500 mb-2">Satna, Madhya Pradesh • Apr 2021 - Mar 2023</p>
-              <p className="text-gray-300">Percentage: <span className="text-white font-bold">81%</span></p>
-            </div>
-            
-            <div className="relative pl-8 border-l border-white/20">
-              <div className="absolute w-3 h-3 rounded-full bg-white/20 -left-[6.5px] top-1.5"></div>
-              <h4 className="text-xl font-bold text-white">St. Claret School</h4>
-              <p className="text-gray-400 font-medium mb-2">Matriculation (10th Grade)</p>
-              <p className="text-sm text-gray-500 mb-2">Indore, Madhya Pradesh • Apr 2018 - Mar 2020</p>
-              <p className="text-gray-300">Percentage: <span className="text-white font-bold">78%</span></p>
-            </div>
-          </div>
+      <div className="max-w-4xl mx-auto relative z-10">
+        <div className="mb-20 text-center">
+          <h2 className="text-[0.7rem] sm:text-sm font-semibold text-[#7BE78B] tracking-[0.5em] uppercase mb-4 opacity-90">Academic Journey</h2>
+          <h3 className="text-4xl md:text-5xl lg:text-7xl font-black text-white uppercase tracking-normal" style={{ fontFamily: 'Impact, sans-serif' }}>Education</h3>
+          <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#7BE78B] to-transparent mt-8 mx-auto opacity-40" />
         </div>
-
-        <div>
-          <h2 className="text-sm font-semibold text-[#7BE78B] tracking-widest uppercase mb-2">Milestones</h2>
-          <h3 className="text-4xl md:text-5xl font-bold text-white mb-12">Achievements</h3>
-          
-          <div className="bg-[#111] border border-white/10 rounded-3xl p-8 mb-8">
-            <div className="flex items-start gap-6">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#7BE78B] to-emerald-600 flex items-center justify-center text-black flex-shrink-0">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 15l-3-3m0 0l3-3m-3 3h8M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              </div>
-              <div>
-                <h4 className="text-xl font-bold text-white mb-2">Solved 200+ DSA Problems</h4>
-                <p className="text-gray-400 mb-4 text-sm leading-relaxed">
-                  Demonstrated strong problem-solving skills and algorithmic thinking by tackling complex data structure challenges across multiple platforms.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <span className="text-xs font-semibold px-3 py-1 rounded bg-white/5 text-gray-300">LeetCode</span>
-                  <span className="text-xs font-semibold px-3 py-1 rounded bg-white/5 text-gray-300">Geeks for Geeks</span>
-                  <span className="text-xs font-semibold px-3 py-1 rounded bg-white/5 text-gray-300">Coding Ninjas</span>
+        
+        <div className="space-y-12">
+          {[
+            {
+              school: "Lovely Professional University",
+              degree: "B.Tech - Computer Science and Engineering",
+              location: "Phagwara, Punjab",
+              date: "Since Aug 2023",
+              result: "CGPA: 7.60",
+              isCurrent: true,
+              image: "/Education/1.jpg",
+              bgPos: "bg-center"
+            },
+            {
+              school: "Vidhya Shree Education Academy",
+              degree: "Intermediate (12th Grade)",
+              location: "Satna, Madhya Pradesh",
+              date: "Apr 2021 - Mar 2023",
+              result: "Percentage: 81%",
+              image: "/Education/2.jpg",
+              bgPos: "bg-top"
+            },
+            {
+              school: "St. Claret School",
+              degree: "Matriculation (10th Grade)",
+              location: "Indore, Madhya Pradesh",
+              date: "Apr 2018 - Mar 2020",
+              result: "Percentage: 78%",
+              image: "/Education/3.jpg",
+              bgPos: "bg-top"
+            }
+          ].map((item, idx) => (
+            <div 
+              key={idx}
+              className={`group relative p-8 md:p-10 rounded-[32px] border transition-all duration-500 overflow-hidden ${
+                item.isCurrent 
+                ? 'border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.3)]' 
+                : 'border-white/5 hover:border-[#7BE78B]/50 hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(123,231,139,0.15)]'
+              }`}
+            >
+              {/* Background Image & Dark Overlay */}
+              <div 
+                className={`absolute inset-0 z-0 opacity-80 group-hover:scale-105 transition-all duration-700 bg-cover ${item.bgPos || 'bg-center'}`}
+                style={{ backgroundImage: `url(${item.image})` }}
+              ></div>
+              <div className="absolute inset-0 z-0 bg-[#0a0a0a]/60 transition-colors duration-500 backdrop-blur-[1px]"></div>
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-10">
+                <div className="flex-1">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className={`w-2 h-2 rounded-full ${item.isCurrent ? 'bg-[#7BE78B] animate-pulse shadow-[0_0_10px_#7BE78B]' : 'bg-white/20'}`}></span>
+                    <span className="text-[#7BE78B] font-mono text-[10px] tracking-[0.3em] uppercase opacity-80 drop-shadow-sm">{item.date}</span>
+                  </div>
+                  <h4 className="text-2xl md:text-3xl font-bold text-white mb-2 leading-tight drop-shadow-md">{item.school}</h4>
+                  <p className="text-gray-300 font-medium text-lg mb-4 drop-shadow-md">{item.degree}</p>
+                  <div className="flex flex-wrap gap-4 text-xs font-mono tracking-widest uppercase mt-6">
+                    <span className="text-white/70 drop-shadow-sm">{item.location}</span>
+                    <span className="text-white/40">•</span>
+                    <span className="text-white/90 drop-shadow-sm">{item.result}</span>
+                  </div>
                 </div>
+                {item.isCurrent && (
+                  <div className="hidden md:block">
+                    <div className="px-6 py-2 rounded-full border border-[#7BE78B]/20 bg-[#7BE78B]/5 text-[#7BE78B] text-[9px] font-bold tracking-[0.3em] uppercase">
+                      In Progress
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
-          </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
 
-          <h3 className="text-2xl font-bold text-white mb-6">Certifications & Training</h3>
-          <div className="space-y-4">
-            <a href="#" className="flex justify-between items-center bg-white/5 hover:bg-white/10 transition-colors rounded-xl p-5 border border-white/5">
-              <div>
-                <h5 className="font-bold text-white">Mastering C++</h5>
-                <p className="text-sm text-gray-400">Lovely Professional University</p>
-              </div>
-              <span className="text-sm text-[#7BE78B] font-medium">Jul 2025</span>
-            </a>
-            <a href="#" className="flex justify-between items-center bg-white/5 hover:bg-white/10 transition-colors rounded-xl p-5 border border-white/5">
-              <div>
-                <h5 className="font-bold text-white">Privacy and Security in Social Media</h5>
-              </div>
-              <span className="text-sm text-[#7BE78B] font-medium">Oct 2025</span>
-            </a>
-            <a href="#" className="flex justify-between items-center bg-white/5 hover:bg-white/10 transition-colors rounded-xl p-5 border border-white/5">
-              <div>
-                <h5 className="font-bold text-white">Code-A-Haunt (Hackathon)</h5>
-              </div>
-              <span className="text-sm text-[#7BE78B] font-medium">Mar 2024</span>
-            </a>
-          </div>
+const Contact = () => {
+  return (
+    <section id="contact" className="pt-16 pb-32 px-8 relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(123,231,139,0.05)_0%,transparent_50%)] pointer-events-none" />
+      
+      <div className="max-w-5xl mx-auto relative z-10">
+        <div className="text-center rounded-[40px] p-12 md:p-20 bg-white/[0.02] border border-white/10 backdrop-blur-md shadow-[0_20px_60px_rgba(0,0,0,0.5)] flex flex-col items-center group hover:bg-white/[0.04] hover:border-white/20 transition-all duration-700">
+          <h2 className="text-[0.7rem] sm:text-sm font-semibold text-[#7BE78B] tracking-[0.5em] uppercase mb-6 opacity-90 transition-transform duration-500 group-hover:-translate-y-2">Next Steps</h2>
+          <h3 className="text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-normal mb-8 transition-transform duration-500 group-hover:-translate-y-2" style={{ fontFamily: 'Impact, sans-serif' }}>
+            Get In Touch
+          </h3>
+          <p className="text-gray-400 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed mb-12 transition-transform duration-500 group-hover:-translate-y-2">
+            Ready to explore exciting opportunities and push the boundaries of what's possible. Whether you have an ambitious project in mind or simply want to connect, my inbox is always open. Let's build something extraordinary together.
+          </p>
+          
+          <a 
+            href="mailto:tanishqsoni38@gmail.com"
+            className="group relative overflow-hidden inline-flex items-center justify-center px-10 py-5 rounded-full bg-white/5 border border-white/20 text-white text-sm font-bold tracking-[0.2em] uppercase transition-all duration-500 hover:shadow-[0_0_40px_rgba(123,231,139,0.4)] hover:border-[#7BE78B]/50"
+          >
+            <div className="absolute inset-0 bg-[#7BE78B] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0"></div>
+            <span className="relative z-10 group-hover:text-black transition-colors duration-500 flex items-center gap-3">
+              Start a Conversation
+              <svg className="w-5 h-5 transform group-hover:translate-x-2 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </span>
+          </a>
         </div>
       </div>
     </section>
@@ -581,20 +710,16 @@ const Education = () => {
 
 const Footer = () => {
   return (
-    <footer id="contact" className="py-12 px-8 bg-black border-t border-white/5 text-center">
-      <div className="text-white font-black text-3xl tracking-tighter mb-6">
+    <footer id="footer" className="py-12 px-8 text-center relative z-10">
+      <div className="text-white font-black text-3xl tracking-tighter mb-8 opacity-40 hover:opacity-100 transition-opacity duration-300 cursor-default">
         TS<span className="text-[#7BE78B]">.</span>
       </div>
-      <p className="text-gray-400 mb-8 max-w-md mx-auto">
-        Always ready for new challenges and opportunities. Let's build something amazing together.
-      </p>
-      <div className="flex justify-center items-center gap-6 mb-12">
-        <a href="mailto:tanishqsoni38@gmail.com" className="text-white font-medium flex items-center gap-2 hover:text-[#7BE78B] transition-colors">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          tanishqsoni38@gmail.com
-        </a>
+      <div className="flex justify-center flex-wrap items-center gap-8 mb-8">
+        <a href="https://www.linkedin.com/in/tanishqsoni38/" target="_blank" rel="noreferrer" className="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase hover:text-[#7BE78B] transition-colors">LinkedIn</a>
+        <a href="https://github.com/tanishqsoni38" target="_blank" rel="noreferrer" className="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase hover:text-[#7BE78B] transition-colors">GitHub</a>
+        <a href="/cv.pdf" download className="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase hover:text-[#7BE78B] transition-colors">Resume</a>
       </div>
-      <p className="text-sm text-gray-500">
+      <p className="text-[10px] text-gray-600 font-mono tracking-widest uppercase opacity-60">
         © {new Date().getFullYear()} Tanishq Soni. All rights reserved.
       </p>
     </footer>
@@ -654,86 +779,42 @@ const AboutMe = () => {
   ];
 
   return (
-    <section id="about" className="pt-24 md:pt-32 pb-4 md:pb-8 px-8 bg-[#0a0a0a] relative z-40 flex items-center min-h-[40vh] overflow-hidden">
-      <ParticleBackground color="255, 255, 255" particleCount={240} opacity={0.65} />
+    <section id="about" className="pt-24 md:pt-32 pb-4 md:pb-8 px-8 relative z-40 flex items-center min-h-[40vh] overflow-hidden">
       <div className="max-w-5xl mx-auto text-center w-full relative z-10" ref={ref}>
         <h2 className="text-xl md:text-2xl font-bold text-[#7BE78B] tracking-[0.5em] uppercase mb-12 opacity-90">Core Philosophy</h2>
         <div className="text-xl md:text-[1.75rem] lg:text-[2.25rem] font-mono font-medium leading-[1.6] md:leading-[1.6] tracking-normal min-h-[180px]">
-          {isVisible ? <TypewriterText textSegments={segments} speed={40} /> : null}
+          {isVisible ? <TypewriterText textSegments={segments} speed={15} /> : null}
         </div>
       </div>
     </section>
   );
 };
 
-const IntroLoader = ({ onComplete }) => {
-  const [isFading, setIsFading] = useState(false);
-
-  useEffect(() => {
-    // Failsafe timeout in case video gets stuck or is too long
-    const timer = setTimeout(() => {
-      handleVideoEnd();
-    }, 15000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  const handleVideoEnd = () => {
-    if (isFading) return;
-    setIsFading(true);
-    setTimeout(onComplete, 1500); // Wait for CSS fade transition
-  };
-
-  return (
-    <div className={`fixed inset-0 z-[100] bg-black flex items-center justify-center transition-opacity duration-[1500ms] ease-in-out ${isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
-      <video
-        autoPlay
-        muted
-        playsInline
-        onEnded={handleVideoEnd}
-        className="absolute inset-0 w-full h-full object-cover"
-      >
-        <source src="/assets/intro.mp4" type="video/mp4" />
-      </video>
-      
-      {/* Theme Filters to tint the video into the project's green dark space aesthetic */}
-      <div className="absolute inset-0 bg-[#7BE78B] mix-blend-color pointer-events-none opacity-[0.35]"></div>
-      <div className="absolute inset-0 bg-[#0a0a0a] mix-blend-multiply pointer-events-none opacity-60"></div>
-      
-      {/* Vignette depth */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,#000_100%)] pointer-events-none opacity-90"></div>
-      
-      {/* Skip Button */}
-      <button 
-        onClick={handleVideoEnd}
-        className="absolute bottom-8 right-8 text-[#7BE78B]/50 hover:text-[#7BE78B] hover:bg-[#7BE78B]/10 text-xs font-mono tracking-[0.3em] font-medium z-10 transition-colors uppercase border border-[#7BE78B]/20 hover:border-[#7BE78B]/80 px-6 py-2 rounded-full backdrop-blur-sm"
-      >
-        Skip Intro
-      </button>
-    </div>
-  );
-};
-
 const App = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [showIntro, setShowIntro] = useState(true);
-
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
-    <>
-      {showIntro && <IntroLoader onComplete={() => setShowIntro(false)} />}
-      <div className={`font-sans antialiased bg-[#0a0a0a] text-gray-100 min-h-screen selection:bg-[#7BE78B]/30 selection:text-green-200 scroll-smooth ${(isMenuOpen || showIntro) ? 'overflow-hidden h-screen' : ''}`}>
+    <div className={`font-sans antialiased bg-[#0a0a0a] text-gray-100 min-h-screen selection:bg-[#7BE78B]/30 selection:text-green-200 scroll-smooth ${isMenuOpen ? 'overflow-hidden' : ''}`}>
       <Menu isOpen={isMenuOpen} toggleMenu={toggleMenu} />
-      <main>
-        <Hero toggleMenu={toggleMenu} />
+      <main className="relative">
+        <div className="fixed inset-0 z-0 pointer-events-none">
+          <ParticleBackground color="255, 255, 255" particleCount={500} opacity={0.8} />
+          <ParticleBackground color="123, 231, 139" particleCount={120} opacity={0.5} />
+          <ShootingStars />
+        </div>
+        <div className="relative z-10">
+          <Hero toggleMenu={toggleMenu} />
         <AboutMe />
         <Skills />
         <Projects />
+        <Certificates />
         <Education />
+          <Contact />
+        </div>
       </main>
       <Footer />
     </div>
-    </>
   );
 };
 
